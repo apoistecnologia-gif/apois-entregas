@@ -8,3 +8,6 @@ Correção RC1: inspect agora usa GET por referência derivada, revalida o snaps
 
 ## Gateway HTTP local
 `startHmlGateway` liga exclusivamente em 127.0.0.1, porta efêmera. GET e POST `/hml/pay/<id-hml>` recebem somente identificador sintético, sem corpo, query, identidade ou valor fornecidos pelo solicitante. Identidade é derivada de credenciais fictícias distintas do token de serviço PAY. Loader autorizado e isolado permanece obrigatório. GET não cria operação; POST usa idempotência do PAY. Sem conexão a banco ativo, Edge Function, deploy ou PSP. Credenciais exclusivamente de teste geradas localmente.
+
+## JWT HML
+O gateway aceita alternativamente configuração `jwt` (chave pública RSA PEM, issuer `urn:apois:hml:...`, audience exclusiva da modalidade). JWT RS256 de até 5 minutos, sujeito hml-, role authenticated e modo simulation_only. Não aceita simultaneamente tokens estáticos e JWT. Chaves geradas apenas para laboratório, sem descoberta JWKS, sem Supabase real. Não é autorização para produção.
