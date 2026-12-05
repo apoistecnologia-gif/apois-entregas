@@ -3,3 +3,5 @@ Base app: 28ecc75a00cd7ecc4500dd170b2693de075795c7. Cliente APOIS PAY copiado do
 
 ## Compatibilidade RC1
 Cliente reforçado para IDs sintéticos, resposta vinculada à operação e replay explícito. `submit.inspect(input)` revalida o snapshot e titularidade antes de consultar; realiza submit idempotente e pode criar uma nova operação simulada se ainda não existir. Não é consulta pura nem aceita ID arbitrário do PAY. Perfil aprovado obrigatório no PAY estrito. Suspensão bloqueia novos cálculos, preservando replay histórico. Nenhuma rota ativa importa o laboratório. Base PAY 6e3428a8fd14a72008859670e03488aa4f2569cd.
+
+Correção RC1: inspect agora usa GET por referência derivada, revalida o snapshot e não cria operações. Retorna 404 quando inexistente; rejeita divergência com valores originais. Sem mudança de rotas ativas.
