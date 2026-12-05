@@ -5,3 +5,6 @@ Base app: 28ecc75a00cd7ecc4500dd170b2693de075795c7. Cliente APOIS PAY copiado do
 Cliente reforçado para IDs sintéticos, resposta vinculada à operação e replay explícito. `submit.inspect(input)` revalida o snapshot e titularidade antes de consultar; realiza submit idempotente e pode criar uma nova operação simulada se ainda não existir. Não é consulta pura nem aceita ID arbitrário do PAY. Perfil aprovado obrigatório no PAY estrito. Suspensão bloqueia novos cálculos, preservando replay histórico. Nenhuma rota ativa importa o laboratório. Base PAY 6e3428a8fd14a72008859670e03488aa4f2569cd.
 
 Correção RC1: inspect agora usa GET por referência derivada, revalida o snapshot e não cria operações. Retorna 404 quando inexistente; rejeita divergência com valores originais. Sem mudança de rotas ativas.
+
+## Gateway HTTP local
+`startHmlGateway` liga exclusivamente em 127.0.0.1, porta efêmera. GET e POST `/hml/pay/<id-hml>` recebem somente identificador sintético, sem corpo, query, identidade ou valor fornecidos pelo solicitante. Identidade é derivada de credenciais fictícias distintas do token de serviço PAY. Loader autorizado e isolado permanece obrigatório. GET não cria operação; POST usa idempotência do PAY. Sem conexão a banco ativo, Edge Function, deploy ou PSP. Credenciais exclusivamente de teste geradas localmente.
