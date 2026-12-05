@@ -13,3 +13,11 @@ await assert.rejects(setup({...fixture,order:{...fixture.order,courier_earnings:
 await assert.rejects(setup({...fixture,order:{...fixture.order,total:'35.001'}})({actorId:'hml-customer',orderId:'hml-order'}));
 assert.throws(()=>createDeliveryHmlBackend({mode:'production',loadOrder:async()=>fixture,client:{submit:async x=>x}}));
 });
+
+test('consulta vinculada ao snapshot autorizado e sem ID arbitrário',async()=>{
+ const fixture={order:{id:'hml-order',customer_user_id:'hml-customer',merchant_id:'hml-merchant',status:'delivered',payment_method:'pix',fulfillment_type:'delivery',total:'35.00',courier_earnings:'5.00'},job:{order_id:'hml-order',merchant_id:'hml-merchant',courier_id:'hml-courier',status:'delivered'}};
+ let calls=0;const client={submit:async()=>({operation:{id:'hml-operation',reference:'hml-ref'}}),inspect:async id=>{calls++;assert.equal(id,'hml-operation');return {reference:'hml-ref',custody:false};}};
+ const submit=createDeliveryHmlBackend({mode:'simulation_only',loadOrder:async()=>fixture,client});
+ const input={actorId:'hml-customer',orderId:'hml-order',operationId:'hml-other'};
+ assert.equal((await submit.inspect(input)).custody,false);await assert.rejects(submit.inspect({...input,actorId:'hml-other'}));assert.equal(calls,1);
+});
