@@ -1,0 +1,11 @@
+import { expect, test } from "bun:test";
+import { compareSplit } from "./split-preview";
+const expected = [{account:"QA-MERCHANT",grossCents:4000},{account:"QA-COURIER",grossCents:1000}];
+test("matching split",()=>expect(compareSplit(expected,[...expected].reverse()).grossMatches).toBe(true));
+test("missing receiver",()=>expect(compareSplit(expected,[expected[0]]).differences).toEqual([{account:"QA-COURIER",expectedCents:1000,observedCents:null}]));
+test("unexpected platform receiver",()=>expect(compareSplit(expected,[...expected,{account:"QA-APOIS",grossCents:1}]).grossMatches).toBe(false));
+test("same total but wrong distribution",()=>expect(compareSplit(expected,[{account:"QA-MERCHANT",grossCents:3900},{account:"QA-COURIER",grossCents:1100}]).differences).toHaveLength(2));
+test("duplicate receiver",()=>expect(()=>compareSplit(expected,[...expected,expected[0]])).toThrow("INVALID_ALLOCATION"));
+test("invalid amounts",()=>{for(const grossCents of [-1,1.5,NaN,Infinity]) expect(()=>compareSplit(expected,[{account:"QA-MERCHANT",grossCents}])).toThrow("INVALID_ALLOCATION");});
+test("empty split cannot match",()=>expect(compareSplit([],[]).grossMatches).toBe(false));
+test("review only",()=>expect(compareSplit(expected,expected).disposition).toBe("REVIEW_ONLY"));
